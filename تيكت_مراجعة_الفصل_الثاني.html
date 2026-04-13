@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎟️ تيكت مراجعة — الفصل الثاني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --cream: #fdf8ee;
+    --gold: #c9a030;
+    --gold-light: #f0d878;
+    --gold-dark: #8a6a10;
+    --red: #9b2335;
+    --green: #1a5c3a;
+    --blue: #1a3060;
+    --purple: #4a2278;
+    --teal: #0f5c5c;
+    --brown: #6b3a1f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #d4c49a;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    color: var(--ink);
+    padding: 24px 16px;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,160,48,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,160,48,0.1) 0%, transparent 60%);
+  }
+
+  .ticket {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 4px double var(--gold);
+    border-radius: 2px;
+    box-shadow:
+      0 0 0 1px var(--gold-dark),
+      8px 8px 0 #b89020,
+      14px 14px 0 rgba(180,140,30,0.18);
+    position: relative;
+  }
+
+  /* Ornamental top border */
+  .ornament-top {
+    background: var(--gold);
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  /* Perforated edge */
+  .perf-edge {
+    height: 14px;
+    background:
+      radial-gradient(circle at 10px -1px, var(--cream) 8px, transparent 8px),
+      linear-gradient(var(--gold-dark), var(--gold-dark));
+    background-size: 22px 14px, 100% 100%;
+    background-color: var(--gold);
+  }
+
+  /* Stamp watermark */
+  .watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 80px;
+    font-weight: 900;
+    color: rgba(201,160,48,0.06);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+    letter-spacing: 4px;
+  }
+
+  /* Header */
+  .ticket-header {
+    text-align: center;
+    padding: 20px 50px 16px;
+    border-bottom: 3px double var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+
+  .chapter-num {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    padding: 3px 16px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .ticket-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .ticket-title span {
+    color: var(--gold-dark);
+  }
+
+  .ticket-sub {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* Decorative line */
+  .deco-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(201,160,48,0.3);
+    font-size: 16px;
+    color: var(--gold);
+  }
+  .deco-line::before,
+  .deco-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  /* Body */
+  .ticket-body {
+    padding: 18px 24px;
+    display: grid;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Theory card */
+  .theory-card {
+    border: 2px solid;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .theory-header {
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .theory-header .theory-by {
+    margin-right: auto;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.85;
+    font-style: italic;
+  }
+
+  .theory-body {
+    padding: 13px 16px;
+    background: rgba(253,248,238,0.7);
+    font-size: 12.5px;
+    line-height: 1.9;
+  }
+
+  /* Color themes */
+  .t-blue  { border-color: var(--blue); }
+  .t-blue  .theory-header { background: var(--blue); color: #fff; }
+
+  .t-green { border-color: var(--green); }
+  .t-green .theory-header { background: var(--green); color: #fff; }
+
+  .t-purple{ border-color: var(--purple); }
+  .t-purple .theory-header { background: var(--purple); color: #fff; }
+
+  .t-teal  { border-color: var(--teal); }
+  .t-teal  .theory-header { background: var(--teal); color: #fff; }
+
+  .t-red   { border-color: var(--red); }
+  .t-red   .theory-header { background: var(--red); color: #fff; }
+
+  .t-gold  { border-color: var(--gold-dark); }
+  .t-gold  .theory-header { background: var(--gold); color: var(--ink); }
+
+  /* Two col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  /* Piaget stages */
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .stage-box {
+    border: 2px solid var(--gold);
+    border-radius: 2px;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .stage-num {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px;
+  }
+
+  .stage-title {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 900;
+    padding: 5px 4px;
+  }
+
+  .stage-body {
+    padding: 7px 6px;
+    font-size: 11px;
+    line-height: 1.7;
+    background: rgba(255,255,255,0.5);
+  }
+
+  /* Highlight */
+  .hl {
+    background: rgba(201,160,48,0.13);
+    border-right: 4px solid var(--gold);
+    padding: 7px 11px;
+    border-radius: 1px;
+    font-size: 12.5px;
+    margin: 5px 0;
+    line-height: 1.8;
+  }
+
+  /* Trick */
+  .trick {
+    background: rgba(155,35,53,0.07);
+    border: 1.5px dashed var(--red);
+    border-radius: 2px;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin: 5px 0;
+    line-height: 1.8;
+  }
+  .trick strong { color: var(--red); }
+
+  /* Critique box */
+  .critique {
+    background: rgba(74,34,120,0.06);
+    border-right: 3px solid var(--purple);
+    padding: 7px 11px;
+    font-size: 12px;
+    margin: 5px 0;
+    line-height: 1.8;
+  }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 2px 1px;
+  }
+  .tg-blue   { background: var(--blue);   color: #fff; }
+  .tg-green  { background: var(--green);  color: #fff; }
+  .tg-purple { background: var(--purple); color: #fff; }
+  .tg-teal   { background: var(--teal);   color: #fff; }
+  .tg-gold   { background: var(--gold);   color: var(--ink); }
+  .tg-red    { background: var(--red);    color: #fff; }
+  .tg-dark   { background: var(--ink);    color: var(--gold-light); }
+
+  /* Def row */
+  .def { display: grid; grid-template-columns: 120px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed rgba(201,160,48,0.35); font-size: 12px; line-height: 1.7; }
+  .def:last-child { border-bottom: none; }
+  .def-t { font-weight: 900; color: var(--blue); }
+
+  /* Number badge */
+  .nb { display: inline-block; background: var(--ink); color: var(--gold-light); font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 1px; margin-left: 4px; }
+
+  /* Mini card */
+  .mini { background: rgba(255,255,255,0.55); border: 1px solid rgba(201,160,48,0.4); border-radius: 2px; padding: 9px 11px; font-size: 12px; line-height: 1.8; }
+  .mini-t { font-weight: 900; font-size: 11.5px; border-bottom: 1.5px dashed rgba(201,160,48,0.5); padding-bottom: 4px; margin-bottom: 5px; }
+
+  /* Comparison table */
+  .cmp { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .cmp th { background: var(--ink); color: var(--gold-light); padding: 6px 10px; font-weight: 700; }
+  .cmp td { padding: 5px 10px; border: 1px solid rgba(201,160,48,0.3); line-height: 1.6; }
+  .cmp tr:nth-child(even) td { background: rgba(255,255,255,0.45); }
+
+  /* Tear line */
+  .tear { border: none; border-top: 2px dashed rgba(201,160,48,0.5); margin: 8px 0; }
+
+  /* Alert inline */
+  .alert { display: inline-block; background: rgba(155,35,53,0.1); color: var(--red); font-weight: 900; font-size: 11px; padding: 1px 8px; border-radius: 2px; border: 1px solid var(--red); }
+
+  /* Footer */
+  .ticket-footer {
+    border-top: 3px double var(--gold);
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #888;
+    background: rgba(201,160,48,0.06);
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-badge {
+    font-weight: 900;
+    font-size: 12px;
+    color: var(--gold-dark);
+    letter-spacing: 1px;
+  }
+
+  /* Bottom perf */
+  .perf-bottom {
+    height: 14px;
+    background:
+      radial-gradient(circle at 10px 15px, var(--cream) 8px, transparent 8px),
+      linear-gradient(var(--gold-dark), var(--gold-dark));
+    background-size: 22px 14px, 100% 100%;
+    background-color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<div class="ticket">
+
+  <div class="watermark">نظريات اللعب</div>
+
+  <!-- Top ornament -->
+  <div class="ornament-top">
+    <span>✦ علم نفس اللعب ✦</span>
+    <span>🎟️ TICKET NO. 02</span>
+    <span>✦ مراجعة سريعة ✦</span>
+  </div>
+
+  <!-- Perforated top -->
+  <div class="perf-edge"></div>
+
+  <!-- Header -->
+  <div class="ticket-header">
+    <div class="chapter-num">🎟️ تيكت مراجعة — الفصل الثاني</div>
+    <div class="ticket-title">نظريات <span>اللعب</span></div>
+    <div class="ticket-sub">د. حسناء محمد محمد عبدالعال • كلية التربية للطفولة المبكرة • جامعة القاهرة</div>
+  </div>
+
+  <div class="deco-line">◆ ◆ ◆</div>
+
+  <div class="ticket-body">
+
+    <!-- INTRO -->
+    <div class="hl" style="text-align:center; font-weight:700; font-size:13px;">
+      📌 هناك <strong>4 نظريات رئيسية</strong> حاولت تفسير سلوك اللعب لدى الأطفال — احفظها بالترتيب!
+      <div style="margin-top:6px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+        <span class="tag tg-blue">① التحليل النفسي (فرويد)</span>
+        <span class="tag tg-green">② السلوكية (ثورندايك)</span>
+        <span class="tag tg-purple">③ المعرفية (بياجيه)</span>
+        <span class="tag tg-teal">④ الإعداد للحياة (كارل جروس)</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- النظرية 1: التحليل النفسي -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="theory-card t-blue">
+      <div class="theory-header">
+        🧠 النظرية الأولى: نظرية التحليل النفسي
+        <span class="theory-by">فرويد + اريكسون + وآخرون</span>
+      </div>
+      <div class="theory-body">
+        <div class="two-col">
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--blue); margin-bottom:6px;">📖 الأفكار الجوهرية:</div>
+
+            <div class="def">
+              <span class="def-t">الأصل</span>
+              <span>أعمال فرويد + إريكسون + كلاهيمر — يدرسون نمو الطفل الوجداني والاجتماعي</span>
+            </div>
+            <div class="def">
+              <span class="def-t">المبدأ الأساسي</span>
+              <span>الطفل يميل إلى السعي وراء الخبرات التي تُسبب <strong>السرور والمتعة</strong>، والابتعاد عن الخبرات المؤلمة</span>
+            </div>
+            <div class="def">
+              <span class="def-t">دور اللعب</span>
+              <span>اللعب يساعد الطفل على <strong>التخفيف مما يعانيه من القلق</strong> الذي يلاقي كل إنسان التخلص منه</span>
+            </div>
+            <div class="def">
+              <span class="def-t">اللعب كتنفيس</span>
+              <span>اللعب عند محللي التحليل النفسي <strong>تعبير هدئي</strong> عن هورات متوترة أو متوازنة شعورية</span>
+            </div>
+            <div class="def">
+              <span class="def-t">اللعب الرمزي</span>
+              <span>الطفل الذي يكره سلوك أبيه معه يُعبِّر عن مشاعره الدفينة لنفسه من خلال اللعب <strong>بدون قصد</strong></span>
+            </div>
+          </div>
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--blue); margin-bottom:6px;">🔍 التفسير التفصيلي:</div>
+            <div class="hl">
+              اللعب وسيلة لـ <strong>التحرر من التوتر</strong> — الطفل في اللعب يتحول من <strong>سلبي → فاعل</strong>، يمارس ما يرغب، ويُعبِّر عن أمنياته وطموحاته دون أن يتوقع أو يُعترَض عليه
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              اللعب يُسهم في <strong>التوفيق بين الدوافع والحوافز</strong> في الواقع — فالطفل من خلال اللعب يُشبع دوافعه ويُغرِّبها في المتعة والسرور ويُبعِّد عن الألم دون أن يُخالف قوافين المتاح
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              الطفل الذي يخاف أثناء خلع أسنانه: <strong>يلعب بطريق السنان!</strong> تلك الطريقة تُقلِّل المخاوف لأن تمثيل الموقف يجعل الفرد أكثر تحكماً فيه
+            </div>
+          </div>
+        </div>
+        <hr class="tear">
+        <div class="critique">
+          <strong>🔴 ملخص وظيفة اللعب عند التحليل النفسي:</strong> التنفيسية — يُساعد في تخفيف التوتر والخافلات الناتجة عن الصراع في تحقيق الأمال والرغبات في الواقع، ويُشبِع الطفل دوافعه فيُبعِّد عن الألم دون أن يُخالف قوانين الحضارة النفسية التي تطلبها منه الحياة النفسية في مراحله المبكرة
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- النظرية 2: السلوكية -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="theory-card t-green">
+      <div class="theory-header">
+        ⚙️ النظرية الثانية: النظرية السلوكية
+        <span class="theory-by">ثورندايك + باندورا</span>
+      </div>
+      <div class="theory-body">
+        <div class="two-col">
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--green); margin-bottom:6px;">📖 المبادئ الأساسية:</div>
+
+            <div class="hl">
+              <span class="nb">1</span> الإنسان يولد مزوداً بعدد من <strong>المستعدات</strong> التي تساعده في التعلم — واللعب سلوك <strong>متعلَّم</strong> يكتسبه الطفل من البيئة
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              <span class="nb">2</span> لكي تتم عملية التعلم نحتاج إلى وجود <strong>المثير والاستجابة</strong> — إذا وجدا وتكررا وصلنا إلى السلوك المراد، وإذا لم تتكرر الاستجابة كان ذلك عاملاً في إضعاف الترابط وإضعاف التعلم
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              <span class="nb">3</span> الطفل الصغير الذي يتعلم شيئاً صغيراً مُتحرِّكاً يمكن أن يقوم <strong>باستجابة معكوسة</strong> بالنسبة لشيء صغير متحرك آخر
+            </div>
+          </div>
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--green); margin-bottom:6px;">🔑 التعلم الاجتماعي (باندورا):</div>
+
+            <div class="hl">
+              باندورا أكد على أهمية <strong>بيئة المحاكاة</strong> في اكتساب سلوك اللعب خاصة <strong>اللعب الرمزي</strong> عند الأطفال
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              يمكن أن تكون خبرات الطفل مراتباً للثناء عليه بسبب <strong>المنافسة وغيرها</strong> من التوجيهات الاجتماعية المتعلمة، مسؤولاً عن قدر كبير من اللعب
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              <strong>التعزيز غير المنتظم</strong> يجعل الطفل يستمر في اللعب طويلاً لأنه يتوقع المكافأة في أي وقت
+            </div>
+          </div>
+        </div>
+        <hr class="tear">
+        <div class="critique">
+          <strong>⚠️ انتقادات على النظرية السلوكية:</strong><br>
+          <span class="nb">1</span> معظم أبحاثها على <strong>الحيوانات</strong> وما ينطبق على الحيوانات قد لا ينطبق على الإنسان<br>
+          <span class="nb">2</span> فسَّرت سلوك اللعب كغيره من السلوكيات لا في ضوء تفسيرها للتعلم — أي اعتبرت سلوك اللعب سلوكاً متعلَّماً <strong>لا علاقة له بالدوافع الداخلية للفرد</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- النظرية 3: المعرفية + مراحل بياجيه -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="theory-card t-purple">
+      <div class="theory-header">
+        🧩 النظرية الثالثة: النظرية المعرفية
+        <span class="theory-by">جان بياجيه</span>
+      </div>
+      <div class="theory-body">
+
+        <!-- مبادئ النظرية -->
+        <div class="two-col" style="margin-bottom:12px;">
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--purple); margin-bottom:6px;">📖 المبادئ الأساسية:</div>
+            <div class="def">
+              <span class="def-t">الفكرة الجوهرية</span>
+              <span>اهتم بياجيه بدراسة <strong>مراحل النمو العقلي</strong> للفرد — والطفل أثناء عملية التعلم يصبح عنصراً <strong>إيجابياً فعالاً</strong> وليس مجرد مستقبِل للمعرفة</span>
+            </div>
+            <div class="def">
+              <span class="def-t">عمليتان محوريتان</span>
+              <span><strong>التمثُّل</strong> + <strong>المُلاءمة</strong> — العمليتان الأساسيتان اللتان تحكمان النمو المعرفي</span>
+            </div>
+            <div class="def">
+              <span class="def-t">التمثُّل</span>
+              <span>النشاط الذي يقوم به الطفل لتحويل ما يلتقيه من أشياء أو معلومات إلى سلوكيات خاصة بنفسه — <strong>اللعب = تمثُّل خالص</strong></span>
+            </div>
+            <div class="def">
+              <span class="def-t">المُلاءمة</span>
+              <span>النشاط الذي يقوم به الطفل ليتوافق مع العالم الخارجي الذي يُحيط به — يُغيِّر أنماط التفكير لتتلاءم مع الواقع</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--purple); margin-bottom:6px;">⚖️ التوازن والاختلال:</div>
+            <div class="hl">
+              <strong>التوازن:</strong> عندما تتوازن عمليتا التمثُّل والمُلاءمة = حالة مريحة<br>
+              <strong>الاختلال:</strong> عندما ينشط المُلاءمة على حساب التمثُّل = <strong>يؤدي إلى التقليد أو المحاكاة</strong>
+            </div>
+            <div class="trick" style="margin-top:8px;">
+              <strong>🔑 تريك ذهبي:</strong><br>
+              اللعب في نظر بياجيه = <strong>التمثُّل الخالص</strong><br>
+              المُلاءمة الخالصة = <strong>التقليد فقط</strong><br>
+              التوازن بينهما = <strong>التكيُّف الطبيعي</strong>
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              <strong>أهمية النظرية:</strong> أوضحت أن هناك ارتباطاً كبيراً بين اللعب والنمو العقلي — اللعب يُؤدي وظيفة هامة إذ يوصل لمهارات وتجربة أنشطة جديدة من المواقف والخبرات الجديدة
+            </div>
+          </div>
+        </div>
+
+        <!-- مراحل اللعب عند بياجيه -->
+        <div style="font-weight:900; font-size:13px; color:var(--purple); margin-bottom:8px; border-bottom: 1.5px solid rgba(74,34,120,0.3); padding-bottom:4px;">
+          📊 مراحل اللعب عند بياجيه — <span class="alert">4 مراحل مهمة جداً!</span>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-box">
+            <div class="stage-num">المرحلة ① </div>
+            <div class="stage-title">اللعب الوظيفي</div>
+            <div class="stage-body">
+              <strong>المرحلة الحسية الحركية</strong><br>
+              من الولادة → السنة الثانية تقريباً<br>
+              <br>
+              يُمارَس لـ <strong>الاستجابة للأنشطة العضلية</strong> وللتوافق للتحرك والنشاط<br>
+              <br>
+              🔑 لعب حركي بسيط — تكرار حركات لمتعة الأداء
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <div class="stage-num">المرحلة ② </div>
+            <div class="stage-title">اللعب الرمزي</div>
+            <div class="stage-body">
+              <strong>مرحلة ما قبل العمليات</strong><br>
+              من السنة الثانية → السابعة<br>
+              بياجيه يسميه: <strong>"اللعب الجامح"</strong><br>
+              <br>
+              يُظهر الأطفال قدراتهم التخيُّلية والجسمية — الطفل يتقمَّص شخصيات آخرين (أم، معلمة، أب، أخ، حيواناً) — ويتعامل مع العصا كأنها حصان<br>
+              <br>
+              🔑 تزداد الحصيلة اللغوية + تحسين قدرته على التمثيل والخيال
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <div class="stage-num">المرحلة ③ </div>
+            <div class="stage-title">اللعب وفق القواعد</div>
+            <div class="stage-body">
+              <strong>مرحلة العمليات المادية</strong><br>
+              من السابعة → الثامنة<br>
+              <br>
+              يستطيع الطفل في هذه السن أن يلعب الألعاب التي فيها <strong>قواعد وتحديد</strong> ويُوفِّق سلوكه وفق ذلك<br>
+              <br>
+              🔑 ظهور اللعب الاجتماعي المنظَّم بقواعد
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <div class="stage-num">المرحلة ④ </div>
+            <div class="stage-title">اللعب البنائي</div>
+            <div class="stage-body">
+              <strong>يتطور من اللعب الرمزي</strong><br>
+              <br>
+              يمثِّل <strong>مقدمة الطفل</strong> المتنامية للتعامل مع المشكلات وإيجاد حق الحياة والعالم من حوله<br>
+              <br>
+              يتميز بـ <strong>البناء/التركيب</strong>، والقدرة على ممارسة التعاون تؤدي إلى نمو المعرفة عن طبيعة الأشياء في الحياة<br>
+              <br>
+              🔑 يتعلم الطفل خصائص المواد ويُنمِّي قدراته الفكرية
+            </div>
+          </div>
+        </div>
+
+        <hr class="tear">
+        <div class="two-col" style="margin-top:4px;">
+          <div class="critique">
+            <strong>✅ أهمية نظرية بياجيه:</strong><br>
+            ① بُنيت على ملاحظات علمية قام بها بياجيه بنفسه<br>
+            ② أوضحت أن هناك ارتباطاً كبيراً بين اللعب والنمو العقلي
+          </div>
+          <div class="critique">
+            <strong>⚠️ صعوبات نظرية بياجيه:</strong><br>
+            ① الجدل حول أن اللعب عملية "تمثُّل" — لا يتحدد لنا النموذج الذي يمكن اتخاذه دليلاً<br>
+            ② المتأوِّلات التي قامت لترجمة دراسات بياجيه يصعب في أغلب الأحوال أن تُفسَّر بالرجوع إلى نظريته
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- النظرية 4: الإعداد للحياة -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="theory-card t-teal">
+      <div class="theory-header">
+        🌱 النظرية الرابعة: نظرية الإعداد للحياة المستقبلية
+        <span class="theory-by">كارل جروس</span>
+      </div>
+      <div class="theory-body">
+        <div class="two-col">
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--teal); margin-bottom:6px;">📖 الفكرة الجوهرية:</div>
+            <div class="def">
+              <span class="def-t">المؤسس</span>
+              <span><strong>كارل جروس</strong> — يرى أن اللعب للكائنات التي هو عبارة عن وظيفة بيولوجية هامة</span>
+            </div>
+            <div class="def">
+              <span class="def-t">المبدأ</span>
+              <span>في اللعب يُمرَّن الأعضاء، وبذلك يستطيع الطفل أن يُسيطر سيطرة تامة عليها، وتنمو وتستعمل استعمالاً حُراً في المستقبل</span>
+            </div>
+            <div class="def">
+              <span class="def-t">مثال عملي</span>
+              <span>القطط تتدرَّب على القفز ومصارعة بعضها في أثناء اللعب — فتتدرَّب على الحركات التي تحتاج إليها في الحياة الكبيرة</span>
+            </div>
+            <div class="def">
+              <span class="def-t">عند الإنسان</span>
+              <span>الإنسان يحتاج أكثر من غيره إلى اللعب لأن تركيبه الجسماني <strong>أكثر تعقيداً</strong> وأعماله في المستقبل <strong>أكثر أهمية وتنوعاً</strong></span>
+            </div>
+          </div>
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--teal); margin-bottom:6px;">🔍 التفاصيل المهمة:</div>
+            <div class="hl">
+              الطفل في عامه الثالث يستعد بشكل لا شعوري لتدريب أمور ومهامه حين تبدأ وتعمل معه، فمصدر اللعب هو <strong>الطريزة</strong> أي الأنظمة البيولوجية
+            </div>
+            <div class="hl" style="margin-top:6px;">
+              <strong>الحيوانات الراقية</strong> تلد غير مُكتملة النمو وغير قادرة على مواجهة صعوبات الحياة بنفسها دون مساعدة — فتلعب — بينما <strong>الحيوانات الدنيا</strong> تولد بالطبع مُكتملة النمو ويمكن استقلالها عن كتابتها وهذا <strong>يُغنيها عن اللعب</strong>
+            </div>
+            <div class="trick" style="margin-top:6px;">
+              <strong>🔑 تريك:</strong> هذه النظرية تنطبق <strong>على الحيوان والإنسان معاً</strong> مع الاحتفاظ بالفارق بين حياة الإنسان والحيوان — فالإنسان أكثر تعقيداً = يحتاج للعب أكثر
+            </div>
+          </div>
+        </div>
+        <hr class="tear">
+        <div class="two-col">
+          <div class="critique">
+            <strong>✅ ما يثبت صحة النظرية:</strong> اللعب يأخذ شكلاً خاصاً عند كل نوع من أنواع الحيوانات — ولو كان اللعب مجرد تحرر من الطاقة الفائضة كما فسرته إحدى النظريات لكانت الحركات بصورة عشوائية عند الحيوانات جميعاً
+          </div>
+          <div class="critique">
+            <strong>🔴 وجه النظر المخالف:</strong> إن كل نظرية حاولت تفسير اللعب وكل واحدة من هذه النظريات انتقدت هذا وهذا وتلك ولا أخذت هذا جميع آراء هذه النظريات في الاعتبار، وجد أنها لا تقدِّم تفسيراً متكاملاً للعب
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- جدول المقارنة الشامل -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="theory-card t-gold">
+      <div class="theory-header">📊 جدول مقارنة النظريات الأربع — دفعة واحدة!</div>
+      <div class="theory-body">
+        <table class="cmp">
+          <tr>
+            <th>النظرية</th>
+            <th>المؤسس</th>
+            <th>الفكرة الجوهرية</th>
+            <th>دور اللعب</th>
+            <th>الانتقاد</th>
+          </tr>
+          <tr>
+            <td><strong>التحليل النفسي</strong></td>
+            <td>فرويد + إريكسون</td>
+            <td>اللعب تنفيس عن القلق والتوتر والصراعات الداخلية</td>
+            <td>وظيفة <strong>تنفيسية</strong> — تخفيف التوتر</td>
+            <td>تركيز مبالَغ فيه على الجانب النفسي/اللاشعوري</td>
+          </tr>
+          <tr>
+            <td><strong>السلوكية</strong></td>
+            <td>ثورندايك + باندورا</td>
+            <td>اللعب سلوك متعلَّم — مثير واستجابة وتعزيز</td>
+            <td>اكتساب <strong>أنماط السلوك</strong> من البيئة</td>
+            <td>أبحاثها على الحيوانات + تجاهل الدوافع الداخلية</td>
+          </tr>
+          <tr>
+            <td><strong>المعرفية</strong></td>
+            <td>جان بياجيه</td>
+            <td>اللعب = تمثُّل خالص — يرتبط بمراحل النمو العقلي</td>
+            <td>تطوير <strong>المعرفة والبنى العقلية</strong></td>
+            <td>الجدل حول مفهوم التمثُّل + صعوبة الترجمة</td>
+          </tr>
+          <tr>
+            <td><strong>الإعداد للحياة</strong></td>
+            <td>كارل جروس</td>
+            <td>اللعب تدريب بيولوجي للمستقبل</td>
+            <td>إعداد وتدريب <strong>المهارات اللازمة للحياة</strong></td>
+            <td>لا تقديم تفسيراً متكاملاً للعب البشري كاملاً</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- التريكات والأخطاء الشائعة -->
+    <!-- ═══════════════════════════════════ -->
+    <div class="theory-card t-red">
+      <div class="theory-header">💡 التريكات والأخطاء الشائعة + المصطلحات الصعبة</div>
+      <div class="theory-body">
+        <div class="two-col">
+          <div>
+            <div class="trick">
+              <strong>❌ خطأ #1:</strong> الخلط بين "التمثُّل" و"المُلاءمة"<br>
+              <strong>✅ الحل:</strong><br>
+              التمثُّل = الطفل يُحوِّل العالم الخارجي <strong>ليناسب نفسه</strong> = <strong>اللعب</strong><br>
+              المُلاءمة = الطفل <strong>يُغيِّر نفسه</strong> ليناسب العالم الخارجي = <strong>التقليد</strong>
+            </div>
+            <div class="trick" style="margin-top:6px;">
+              <strong>❌ خطأ #2:</strong> الخلط في أسماء المراحل الأربع عند بياجيه<br>
+              <strong>✅ تريك الحفظ:</strong><br>
+              <span class="tag tg-dark">وظيفي</span> → <span class="tag tg-dark">رمزي</span> → <span class="tag tg-dark">قواعد</span> → <span class="tag tg-dark">بنائي</span><br>
+              "وَ رَ قَ بَ" = <strong>ورقة</strong> الامتحان 😄
+            </div>
+            <div class="trick" style="margin-top:6px;">
+              <strong>❌ خطأ #3:</strong> نسيان عمر كل مرحلة عند بياجيه<br>
+              <strong>✅ الحل:</strong><br>
+              وظيفي: الولادة → 2 سنة<br>
+              رمزي: 2 → 7 سنوات<br>
+              قواعد: 7 → 8 سنوات<br>
+              بنائي: يتطور من الرمزي
+            </div>
+          </div>
+          <div>
+            <div style="font-weight:900; font-size:12px; color:var(--red); margin-bottom:6px;">📚 معاني المصطلحات الصعبة:</div>
+            <div style="font-size:12px; line-height:2.1;">
+              <strong>التمثُّل (Assimilation)</strong> = تحويل المعلومات الجديدة لتناسب ما لدينا من معرفة سابقة<br>
+              <strong>المُلاءمة (Accommodation)</strong> = تغيير أنماط التفكير لديك لتتلاءم مع معلومات جديدة<br>
+              <strong>التوازن (Equilibrium)</strong> = التوازن بين التمثُّل والمُلاءمة<br>
+              <strong>الطريزة</strong> = الغريزة البيولوجية الفطرية<br>
+              <strong>التنفيسي</strong> = إخراج المشاعر المكبوتة<br>
+              <strong>الصراع النفسي</strong> = الصراع بين الرغبات والقيود الاجتماعية<br>
+              <strong>اللعب الجامح</strong> = اسم أطلقه بياجيه على اللعب الرمزي<br>
+              <strong>المستعدات</strong> = الاستعدادات الفطرية التي يولد بها الإنسان
+            </div>
+            <div class="trick" style="margin-top:8px;">
+              <strong>🔑 الخلاصة الذهبية:</strong> كل نظرية فسَّرت اللعب من زاويتها فقط — ولا توجد نظرية واحدة تُفسِّر اللعب تفسيراً متكاملاً — <strong>خذ من كل نظرية ما تستطيع!</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="ticket-footer">
+    <div class="footer-badge">🎟️ CHAPTER 02 • REVIEW TICKET</div>
+    <div style="text-align:center;">نظريات اللعب — 4 نظريات + مراحل بياجيه الأربع</div>
+    <div class="footer-badge">الفصل الثاني ✓</div>
+  </div>
+
+  <!-- Bottom perforated -->
+  <div class="perf-bottom"></div>
+
+</div>
+
+</body>
+</html>
